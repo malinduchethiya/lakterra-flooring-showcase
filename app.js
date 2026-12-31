@@ -7,9 +7,14 @@ document.addEventListener("DOMContentLoaded", () => {
      0. TRANSPARENT HEADER SCROLL STATE
      ------------------------------------------------------------------------ */
   const siteHeader = document.getElementById("siteHeader");
+  const showcaseHud = document.querySelector(".showcase-hud");
   const syncHeaderState = () => {
-    if (!siteHeader) return;
-    siteHeader.classList.toggle("is-scrolled", window.scrollY > 36);
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 36);
+    }
+    if (showcaseHud) {
+      showcaseHud.classList.toggle("is-visible", window.scrollY > 240);
+    }
   };
   window.addEventListener("scroll", syncHeaderState, { passive: true });
   syncHeaderState();

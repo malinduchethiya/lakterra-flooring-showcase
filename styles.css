@@ -1706,6 +1706,16 @@ body.inspect-mode .section-header-row {
   border-radius: var(--radius-pill);
   border: 1px solid var(--seam-strong);
   backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.showcase-hud.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .hud-live-dot {
