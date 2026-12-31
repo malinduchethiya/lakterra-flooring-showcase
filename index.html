@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAKTERRA — Architectural Flooring Systems | Sri Lanka</title>
+  <meta name="description" content="Futuristic architectural flooring systems engineered for Sri Lankan tropical estates. Colombo 07, Kandy, and Galle Fort." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Architectural Blueprint Background Grid -->
+  <div class="spatial-grid-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar (Floating Chamfered Architectural Dock) -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="LAKTERRA Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <polygon points="0,8 8,0 36,0 36,28 28,36 0,36" fill="#1340D8" />
+            <polygon points="8,10 26,10 26,16 14,16 14,26 8,26" fill="#FFFFFF" />
+            <polygon points="18,18 28,18 28,28 18,28" fill="#1C8D54" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">LAKTERRA</span>
+          <span class="brand-sub">SURFACES · SRI LANKA</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#blueprint" class="nav-link">01 Villa Blueprint</a>
+        <a href="#xray-lab" class="nav-link">02 Surface X-Ray</a>
+        <a href="#geometry-engine" class="nav-link">03 Pattern &amp; LKR Engine</a>
+        <a href="#showrooms" class="nav-link">04 Showrooms</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="eco-pill" title="Sri Lanka Green Building Council Certified">
+          <span class="eco-dot"></span>
+          <span>ECO-LANKA A+</span>
+        </span>
+        <button class="btn-chamfer btn-blue" id="openQuoteBtn" type="button">
+          <span>Book Site Scan</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION: Futuristic Real Estate Architectural Portal -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <!-- Left Architectural Copy Column -->
+        <div class="hero-copy reveal-up">
+          <div class="coord-strip">
+            <span class="tag-solid tag-green">COLOMBO 07 · FLAGSHIP</span>
+            <span class="mono-coord">6.9147° N, 79.8659° E</span>
+          </div>
+
+          <h1 class="hero-title">
+            Architectural <br />
+            <em class="text-blue">floor planes</em> for <br />
+            tropical <span class="text-green">estates.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Precision-milled Ceylon Kumbuk, seamless white micro-terrazzo, and monsoon-sealed porcelain slabs engineered for modern Sri Lankan villas and sky residences.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#blueprint" class="btn-chamfer btn-blue btn-lg">
+              <span>Launch Villa Blueprint</span>
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </a>
+            <a href="#xray-lab" class="btn-chamfer btn-outline-dark btn-lg">
+              <span>Compare Surfaces</span>
+            </a>
+          </div>
+
+          <!-- Solid-Color Architectural Telemetry Strip -->
+          <div class="hero-metrics">
+            <div class="metric-slab">
+              <span class="metric-num">14,200+</span>
+              <span class="metric-label">SQ.FT IN COLOMBO 07</span>
+            </div>
+            <div class="metric-slab metric-slab-blue">
+              <span class="metric-num">98.4%</span>
+              <span class="metric-label">MONSOON HUMIDITY SEAL</span>
+            </div>
+            <div class="metric-slab metric-slab-green">
+              <span class="metric-num">25 YR</span>
+              <span class="metric-label">STRUCTURAL WARRANTY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Cut-For-Place Architectural Visual Frame -->
+        <div class="hero-visual-wrap reveal-clip">
+          <div class="ui-pin" data-feature="Precision 45° chamfered architectural portal framing bespoke Colombo real-estate photography">
+            <span>CUT-FOR-PLACE FRAME</span>
+          </div>
+
+          <div class="hero-portal">
+            <img
+              src="assets/hero-villa.jpg"
+              alt="Modern luxury Colombo tropical villa living pavilion with seamless white terrazzo and Kumbuk hardwood flooring"
+              class="hero-img"
+            />
+            <!-- Floating Solid Architectural Spec Plate -->
+            <div class="portal-hud-top">
+              <span class="hud-badge hud-blue">PROJECT · WARD PLACE VILLA</span>
+              <span class="hud-badge hud-white">3,480 SQ.FT</span>
+            </div>
+
+            <!-- Interactive Quick Material Swatch Pill inside Hero -->
+            <div class="portal-hud-bottom">
+              <div class="hud-material-info">
+                <span class="mono-xs">INSTALLED SYSTEM</span>
+                <strong id="heroActiveSpec">Ceylon Kumbuk + Monolith Terrazzo</strong>
+              </div>
+              <div class="hud-price-block">
+                <span class="mono-xs">FROM</span>
+                <strong>LKR 1,850<small>/sq.ft</small></strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Offset Solid Leaf-Green & Cobalt Architectural Accent Blocks -->
+          <div class="hero-accent-slab accent-green" aria-hidden="true"></div>
+          <div class="hero-accent-slab accent-blue" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Architectural Ticker Strip -->
+      <div class="marquee-bar" aria-label="Featured Sri Lankan Projects and Systems">
+        <div class="marquee-track">
+          <span>CEYLON KUMBUK CHEVRON</span>
+          <span class="sep-diamond">◆</span>
+          <span>COLOMBO 07 · CINNAMON GARDENS</span>
+          <span class="sep-diamond">◆</span>
+          <span>MONOLITH WHITE TERRAZZO</span>
+          <span class="sep-diamond">◆</span>
+          <span>GALLE FORT COASTAL SLABS</span>
+          <span class="sep-diamond">◆</span>
+          <span>KANDY HILL-COUNTRY ACOUSTIC DECKS</span>
+          <span class="sep-diamond">◆</span>
+          <span>ZERO-VOC LEAF-SEAL COATING</span>
+          <span class="sep-diamond">◆</span>
+          <span>CEYLON KUMBUK CHEVRON</span>
+          <span class="sep-diamond">◆</span>
+          <span>COLOMBO 07 · CINNAMON GARDENS</span>
+          <span class="sep-diamond">◆</span>
+          <span>MONOLITH WHITE TERRAZZO</span>
+          <span class="sep-diamond">◆</span>
+          <span>GALLE FORT COASTAL SLABS</span>
+          <span class="sep-diamond">◆</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: INTERACTIVE VILLA BLUEPRINT FLOOR-PLAN SELECTOR -->
+    <section class="section blueprint-section" id="blueprint">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker kicker-blue">01 · Spatial Residence Plan</span>
+            <h2 class="section-title">Interactive Villa Blueprint</h2>
+          </div>
+          <p class="section-desc">
+            Select any architectural zone on our Colombo 07 model residence to inspect the recommended LAKTERRA flooring plane, acoustic performance, and instant Sri Lankan Rupee estimate.
+          </p>
+        </div>
+
+        <div class="blueprint-workspace">
+          <div class="ui-pin" data-feature="Interactive SVG architectural floor plan that dynamically recalculates flooring specs and pricing per room">
+            <span>LIVE BLUEPRINT FLOW</span>
+          </div>
+
+          <!-- Left: Interactive Architectural Floor Plan SVG -->
+          <div class="blueprint-canvas-card">
+            <div class="blueprint-topbar">
+              <span class="mono-xs">PLAN REF: LK-CMB07-VILLA</span>
+              <span class="blueprint-legend">
+                <i class="leg-dot leg-blue"></i> Active Zone
+                <i class="leg-dot leg-green"></i> Eco-Sealed
+              </span>
+            </div>
+
+            <div class="blueprint-svg-wrap">
+              <svg viewBox="0 0 640 420" class="villa-svg" id="villaBlueprint" role="img" aria-label="Interactive Colombo 07 Villa Floor Plan">
+                <!-- Architectural Outer Lot Boundary -->
+                <polygon points="24,24 596,24 616,44 616,396 44,396 24,376" fill="#FFFFFF" stroke="#0B1B4A" stroke-width="2" />
+
+                <!-- Technical Dimension Lines -->
+                <line x1="24" y1="12" x2="616" y2="12" stroke="#1340D8" stroke-width="1" stroke-dasharray="4 4" />
+                <text x="320" y="9" text-anchor="middle" class="svg-dim">28.4M ARCHITECTURAL SPAN · WARD PLACE</text>
+
+                <!-- Zone 1: Living Pavilion -->
+                <g class="bp-zone is-active" data-room="living" tabindex="0" role="button" aria-label="Living Pavilion">
+                  <polygon points="46,48 340,48 340,226 46,226" class="zone-shape" />
+                  <text x="66" y="84" class="zone-num">01</text>
+                  <text x="66" y="108" class="zone-name">LIVING PAVILION</text>
+                  <text x="66" y="128" class="zone-meta">920 SQ.FT · DOUBLE HEIGHT</text>
+                  <rect x="66" y="186" width="96" height="22" class="zone-pill-bg" />
+                  <text x="114" y="201" text-anchor="middle" class="zone-pill-txt">TERRAZZO</text>
+                </g>
+
+                <!-- Zone 2: Master Suite -->
+                <g class="bp-zone" data-room="master" tabindex="0" role="button" aria-label="Master Suite">
+                  <polygon points="356,48 592,48 592,226 356,226" class="zone-shape" />
+                  <text x="376" y="84" class="zone-num">02</text>
+                  <text x="376" y="108" class="zone-name">MASTER SUITE</text>
+                  <text x="376" y="128" class="zone-meta">540 SQ.FT · ACOUSTIC</text>
+                  <rect x="376" y="186" width="96" height="22" class="zone-pill-bg" />
+                  <text x="424" y="201" text-anchor="middle" class="zone-pill-txt">KUMBUK</text>
+                </g>
+
+                <!-- Zone 3: Infinity Courtyard -->
+                <g class="bp-zone" data-room="courtyard" tabindex="0" role="button" aria-label="Infinity Courtyard Deck">
+                  <polygon points="46,242 390,242 390,374 46,374" class="zone-shape" />
+                  <text x="66" y="278" class="zone-num">03</text>
+                  <text x="66" y="302" class="zone-name">INFINITY COURTYARD</text>
+                  <text x="66" y="322" class="zone-meta">680 SQ.FT · ANTI-SLIP R11</text>
+                  <rect x="66" y="338" width="112" height="22" class="zone-pill-bg" />
+                  <text x="122" y="353" text-anchor="middle" class="zone-pill-txt">MONSOON DECK</text>
+                </g>
+
+                <!-- Zone 4: Sky Gallery -->
+                <g class="bp-zone" data-room="gallery" tabindex="0" role="button" aria-label="Sky Gallery Hall">
+                  <polygon points="406,242 592,242 592,374 406,374" class="zone-shape" />
+                  <text x="426" y="278" class="zone-num">04</text>
+                  <text x="426" y="302" class="zone-name">SKY GALLERY</text>
+                  <text x="426" y="322" class="zone-meta">410 SQ.FT · SHOWCASE</text>
+                  <rect x="426" y="338" width="106" height="22" class="zone-pill-bg" />
+                  <text x="479" y="353" text-anchor="middle" class="zone-pill-txt">SLAB MATRIX</text>
+                </g>
+
+                <!-- Pool Accent Strip (Solid Cobalt) -->
+                <rect x="260" y="256" width="114" height="104" fill="#1340D8" opacity="0.14" stroke="#1340D8" stroke-width="1.5" stroke-dasharray="6 3" pointer-events="none" />
+                <text x="317" y="312" text-anchor="middle" class="svg-pool-txt" pointer-events="none">LAP POOL</text>
+              </svg>
+            </div>
+
+            <!-- Quick Room Switcher Pills -->
+            <div class="room-tabs" role="tablist">
+              <button class="room-tab is-active" data-room="living" type="button">01 Living Pavilion</button>
+              <button class="room-tab" data-room="master" type="button">02 Master Suite</button>
+              <button class="room-tab" data-room="courtyard" type="button">03 Infinity Courtyard</button>
+              <button class="room-tab" data-room="gallery" type="button">04 Sky Gallery</button>
+            </div>
+          </div>
+
+          <!-- Right: Live Spatial Spec & Cut-For-Place Visual Panel -->
+          <div class="blueprint-detail-card" id="roomDetailCard">
+            <div class="detail-image-cut">
+              <img id="roomPreviewImg" src="assets/material-terrazzo.jpg" alt="Selected room flooring material preview" />
+              <span class="detail-zone-tag" id="roomZoneBadge">ZONE 01 · LIVING PAVILION</span>
+            </div>
+
+            <div class="detail-body">
+              <div class="detail-head">
+                <h3 id="roomMaterialTitle">Monolith White Micro-Terrazzo</h3>
+                <span class="eco-badge-solid" id="roomEcoRating">ECO-SEAL A+</span>
+              </div>
+              <p class="detail-summary" id="roomDescription">
+                Seamless cast-in-place white mineral terrazzo with pale cobalt quartz aggregate. Reflects tropical heat to keep Colombo living pavilions up to 4°C cooler naturally.
+              </p>
+
+              <div class="spec-matrix">
+                <div class="spec-cell">
+                  <span class="mono-xs">ZONE AREA</span>
+                  <strong id="roomArea">920 sq.ft</strong>
+                </div>
+                <div class="spec-cell">
+                  <span class="mono-xs">UNIT RATE</span>
+                  <strong id="roomRate">LKR 1,950 / sq.ft</strong>
+                </div>
+                <div class="spec-cell">
+                  <span class="mono-xs">ACOUSTIC / SLIP</span>
+                  <strong id="roomAcoustic">-21 dB · R10 Matte</strong>
+                </div>
+                <div class="spec-cell spec-cell-green">
+                  <span class="mono-xs">ESTIMATED TOTAL</span>
+                  <strong id="roomTotal">LKR 1,794,000</strong>
+                </div>
+              </div>
+
+              <button class="btn-chamfer btn-green btn-full" id="roomQuoteBtn" type="button">
+                <span>Add This Zone To Quote</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: SURFACE X-RAY SPLIT-PLANE MATERIAL COMPARATOR -->
+    <section class="section xray-section" id="xray-lab">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker kicker-green">02 · Tactile Material Study</span>
+            <h2 class="section-title">Surface X-Ray Comparator</h2>
+          </div>
+          <p class="section-desc">
+            Drag the precision architectural divider to inspect grain, joint tolerance, and finish contrast between our flagship Sri Lankan timber and monolithic stone planes.
+          </p>
+        </div>
+
+        <div class="xray-layout">
+          <!-- Interactive Drag Comparator -->
+          <div class="xray-stage-wrap">
+            <div class="ui-pin" data-feature="Interactive drag split-plane X-Ray comparator with tactile material telemetry">
+              <span>DRAG X-RAY HANDLE</span>
+            </div>
+
+            <div class="xray-stage" id="xrayStage" aria-label="Surface comparison slider">
+              <!-- Base Layer (Right Side: Terrazzo) -->
+              <img src="assets/material-terrazzo.jpg" alt="Monolith White Terrazzo flooring slab" class="xray-img xray-img-right" />
+
+              <!-- Clipped Overlay Layer (Left Side: Ceylon Kumbuk) -->
+              <div class="xray-overlay" id="xrayOverlay">
+                <img src="assets/material-kumbuk.jpg" alt="Ceylon Kumbuk Chevron hardwood flooring" class="xray-img xray-img-left" />
+              </div>
+
+              <!-- Corner Architectural Labels -->
+              <div class="xray-label xray-label-left">
+                <span class="mono-xs">SURFACE A</span>
+                <strong>Ceylon Kumbuk Chevron</strong>
+                <span class="xray-price">LKR 2,450 / sq.ft</span>
+              </div>
+              <div class="xray-label xray-label-right">
+                <span class="mono-xs">SURFACE B</span>
+                <strong>Monolith White Terrazzo</strong>
+                <span class="xray-price">LKR 1,950 / sq.ft</span>
+              </div>
+
+              <!-- Draggable Architectural Handle -->
+              <div class="xray-divider" id="xrayDivider" role="slider" aria-label="Comparison position" aria-valuemin="8" aria-valuemax="92" aria-valuenow="52" tabindex="0">
+                <div class="xray-knob">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M7 5L2 10L7 15M13 5L18 10L13 15" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Architectural Spec Comparison Cards -->
+          <div class="xray-specs-col">
+            <article class="compare-card card-blue-accent">
+              <div class="compare-card-top">
+                <span class="tag-solid tag-blue">SURFACE A · TIMBER</span>
+                <span class="mono-xs">ORIGIN: POLONNARUWA MILL</span>
+              </div>
+              <h3>Ceylon Kumbuk Chevron</h3>
+              <p>Kiln-stabilized sustainably harvested Sri Lankan Kumbuk engineered with a 5-ply cross-laminated moisture core for coastal humidity.</p>
+              <ul class="spec-bars">
+                <li>
+                  <div class="bar-label"><span>Thermal Warmth</span><strong>96%</strong></div>
+                  <div class="bar-track"><span class="bar-fill fill-blue" style="width: 96%"></span></div>
+                </li>
+                <li>
+                  <div class="bar-label"><span>Acoustic Absorption</span><strong>91%</strong></div>
+                  <div class="bar-track"><span class="bar-fill fill-green" style="width: 91%"></span></div>
+                </li>
+              </ul>
+            </article>
+
+            <article class="compare-card card-green-accent">
+              <div class="compare-card-top">
+                <span class="tag-solid tag-green">SURFACE B · STONE</span>
+                <span class="mono-xs">ORIGIN: BIYAGAMA STUDIO</span>
+              </div>
+              <h3>Monolith White Terrazzo</h3>
+              <p>Ultra-dense zero-grout architectural terrazzo with micro-mineral blue &amp; quartz aggregates. Scratch-proof and cooling underfoot.</p>
+              <ul class="spec-bars">
+                <li>
+                  <div class="bar-label"><span>Tropical Cooling Index</span><strong>98%</strong></div>
+                  <div class="bar-track"><span class="bar-fill fill-green" style="width: 98%"></span></div>
+                </li>
+                <li>
+                  <div class="bar-label"><span>Monsoon Water Shield</span><strong>99%</strong></div>
+                  <div class="bar-track"><span class="bar-fill fill-blue" style="width: 99%"></span></div>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: LIVE LAYING-PATTERN GEOMETRY MORPHER & LKR COST ENGINE -->
+    <section class="section geometry-section" id="geometry-engine">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker kicker-blue">03 · Architectural Geometry &amp; Budget</span>
+            <h2 class="section-title">Live Pattern &amp; LKR Estimator</h2>
+          </div>
+          <p class="section-desc">
+            Switch laying geometries to preview real-time joint layouts, automatic cutting waste factors, and transparent Sri Lankan project budgets.
+          </p>
+        </div>
+
+        <div class="engine-grid">
+          <div class="ui-pin" data-feature="Live SVG tile geometry morpher synchronized with Sri Lankan LKR pricing and waste-factor math">
+            <span>LIVE PATTERN MORPHER</span>
+          </div>
+
+          <!-- Left: Live Geometric Pattern Canvas -->
+          <div class="pattern-console">
+
+            <div class="pattern-controls" role="group" aria-label="Select flooring pattern">
+              <button class="pattern-btn is-active" data-pattern="chevron" type="button">45° Chevron</button>
+              <button class="pattern-btn" data-pattern="herringbone" type="button">Herringbone</button>
+              <button class="pattern-btn" data-pattern="modular" type="button">Modular Slab</button>
+              <button class="pattern-btn" data-pattern="linear" type="button">Linear Plank</button>
+            </div>
+
+            <div class="pattern-viewport" id="patternViewport">
+              <!-- Dynamically rendered crisp SVG geometry -->
+            </div>
+
+            <div class="pattern-footer-telemetry">
+              <div>
+                <span class="mono-xs">PATTERN GEOMETRY</span>
+                <strong id="patternTitle">45° Precision Chevron</strong>
+              </div>
+              <div>
+                <span class="mono-xs">CUTTING WASTE</span>
+                <strong class="text-blue" id="patternWaste">+12% Allowance</strong>
+              </div>
+              <div>
+                <span class="mono-xs">JOINT TOLERANCE</span>
+                <strong class="text-green">0.4 mm Laser</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive LKR Cost Calculator -->
+          <div class="calculator-console">
+            <div class="calc-header">
+              <span class="tag-solid tag-green">INSTANT LKR ESTIMATE</span>
+              <span class="mono-xs">INCL. SUBFLOOR PREP</span>
+            </div>
+
+            <div class="calc-field">
+              <div class="calc-label-row">
+                <label for="areaSlider">Total Floor Area</label>
+                <span class="calc-readout"><strong id="areaValue">1,200</strong> sq.ft</span>
+              </div>
+              <input type="range" id="areaSlider" min="250" max="4500" step="50" value="1200" class="chamfer-slider" />
+              <div class="slider-ticks">
+                <span>250 sq.ft</span>
+                <span>2,000 sq.ft</span>
+                <span>4,500 sq.ft</span>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <span class="calc-label-static">Select Surface Tier</span>
+              <div class="tier-selector" role="group" aria-label="Surface tier">
+                <button class="tier-btn is-active" data-rate="1950" data-name="Monolith Terrazzo" type="button">
+                  <strong>Monolith Terrazzo</strong>
+                  <span>LKR 1,950 / sq.ft</span>
+                </button>
+                <button class="tier-btn" data-rate="2450" data-name="Ceylon Kumbuk" type="button">
+                  <strong>Ceylon Kumbuk</strong>
+                  <span>LKR 2,450 / sq.ft</span>
+                </button>
+                <button class="tier-btn" data-rate="1650" data-name="Coastal Porcelain" type="button">
+                  <strong>Coastal Porcelain</strong>
+                  <span>LKR 1,650 / sq.ft</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Solid-Blue Output Block -->
+            <div class="calc-output-slab">
+              <div class="output-row">
+                <span>Material + Pattern Allowance</span>
+                <strong id="calcMaterialCost">LKR 2,620,800</strong>
+              </div>
+              <div class="output-row">
+                <span>Laser Leveling &amp; Eco-Seal</span>
+                <strong id="calcInstallCost">LKR 384,000</strong>
+              </div>
+              <div class="output-divider"></div>
+              <div class="output-total-row">
+                <div>
+                  <span class="mono-xs">ESTIMATED TURNKEY TOTAL</span>
+                  <div class="total-amount" id="calcGrandTotal">LKR 3,004,800</div>
+                </div>
+                <div class="timeline-chip">
+                  <span class="mono-xs">TIMELINE</span>
+                  <strong id="calcDays">6 Days</strong>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-chamfer btn-green btn-full btn-lg" id="lockEstimateBtn" type="button">
+              <span>Lock Estimate &amp; Request Sample Box</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: SRI LANKAN SHOWROOMS & CUT-FOR-PLACE GALLERY -->
+    <section class="section showrooms-section" id="showrooms">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker kicker-green">04 · Islandwide Experience Studios</span>
+            <h2 class="section-title">Sri Lankan Architectural Studios</h2>
+          </div>
+          <p class="section-desc">
+            Walk full-scale installed planes, test wet-grip safety under tropical rain simulation, and consult directly with our architectural surface engineers across Sri Lanka.
+          </p>
+        </div>
+
+        <div class="showroom-grid">
+          <!-- Left: Interactive Sri Lankan Location Cards -->
+          <div class="location-stack">
+            <article class="location-card is-active" data-city="colombo" tabindex="0">
+              <div class="loc-top">
+                <span class="tag-solid tag-blue">FLAGSHIP STUDIO</span>
+                <span class="mono-xs">COLOMBO 07</span>
+              </div>
+              <h3>Cinnamon Gardens Gallery</h3>
+              <p class="loc-address">No. 42, Ward Place, Colombo 07, Western Province, Sri Lanka</p>
+              <div class="loc-meta">
+                <span>Mon–Sat · 9:00 AM – 6:30 PM</span>
+                <span class="loc-phone">+94 11 269 4480</span>
+              </div>
+            </article>
+
+            <article class="location-card" data-city="kandy" tabindex="0">
+              <div class="loc-top">
+                <span class="tag-solid tag-green">HILL COUNTRY HUB</span>
+                <span class="mono-xs">KANDY</span>
+              </div>
+              <h3>Peradeniya Timber Pavilion</h3>
+              <p class="loc-address">No. 18, Peradeniya Road, Kandy 20000, Central Province, Sri Lanka</p>
+              <div class="loc-meta">
+                <span>Mon–Sat · 9:30 AM – 6:00 PM</span>
+                <span class="loc-phone">+94 81 223 7190</span>
+              </div>
+            </article>
+
+            <article class="location-card" data-city="galle" tabindex="0">
+              <div class="loc-top">
+                <span class="tag-solid tag-blue">COASTAL DESIGN LAB</span>
+                <span class="mono-xs">GALLE FORT</span>
+              </div>
+              <h3>Southern Villa Surface Atelier</h3>
+              <p class="loc-address">No. 74, Lighthouse Street, Galle Fort 80000, Southern Province, Sri Lanka</p>
+              <div class="loc-meta">
+                <span>Tue–Sun · 10:00 AM – 6:30 PM</span>
+                <span class="loc-phone">+94 91 224 5512</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right: Cut-For-Place Showroom Visual & Telemetry -->
+          <div class="showroom-visual-panel">
+            <div class="showroom-cut-frame">
+              <img src="assets/showroom-colombo.jpg" alt="LAKTERRA Colombo 07 flagship architectural flooring showroom" class="showroom-img" />
+              <div class="showroom-overlay-card">
+                <span class="mono-xs text-green" id="srCoords">6.9147° N, 79.8659° E · COLOMBO 07</span>
+                <h3 id="srTitle">Ward Place Flagship Gallery</h3>
+                <p id="srFeature">Features 48 full-height sliding monolith panels, private architect briefing lounge, and same-day Colombo laser site-scanning dispatch.</p>
+                <div class="sr-cta-row">
+                  <button class="btn-chamfer btn-blue" id="bookVisitBtn" type="button">Schedule Private Tour</button>
+                  <span class="mono-xs">FREE VALET &amp; SAMPLE KIT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <polygon points="0,8 8,0 36,0 36,28 28,36 0,36" fill="#FFFFFF" />
+              <polygon points="8,10 26,10 26,16 14,16 14,26 8,26" fill="#1340D8" />
+              <polygon points="18,18 28,18 28,28 18,28" fill="#1C8D54" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name text-white">LAKTERRA</span>
+            <span class="brand-sub text-blue-soft">ARCHITECTURAL FLOORING · SRI LANKA</span>
+          </span>
+        </div>
+        <p class="footer-note">
+          Engineered architectural flooring systems fabricated in Biyagama Export Processing Zone and installed across Colombo, Kandy, Galle, and Negombo.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>STUDIOS</h4>
+        <ul>
+          <li>No. 42, Ward Place, Colombo 07</li>
+          <li>No. 18, Peradeniya Rd, Kandy</li>
+          <li>No. 74, Lighthouse St, Galle Fort</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>DIRECT DESK</h4>
+        <ul>
+          <li>+94 11 269 4480 (Colombo HQ)</li>
+          <li>+94 77 412 8890 (Architect Hotline)</li>
+          <li>studio@lakterra.lk</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 LAKTERRA Surfaces (Pvt) Ltd. Registered in Sri Lanka.</span>
+      <span class="mono-xs">INTERACTIVE CLIENT SHOWCASE BUILD · READY FOR DEPLOYMENT</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING SELLER-TO-BUYER SHOWCASE HUD -->
+  <aside class="showcase-hud" aria-label="Website Buyer Showcase Controls">
+    <span class="hud-live-dot"></span>
+    <span class="hud-title">BUYER SHOWCASE</span>
+    <button class="hud-btn" id="togglePinsBtn" type="button">Inspect UI Features</button>
+    <button class="hud-btn hud-btn-green" id="hudQuoteBtn" type="button">Test Quote Flow</button>
+  </aside>
+
+  <!-- INTERACTIVE SLIDE-OVER QUOTE & LASER SITE-SCAN DRAWER -->
+  <div class="drawer-backdrop" id="quoteBackdrop" hidden></div>
+  <aside class="quote-drawer" id="quoteDrawer" aria-hidden="true" aria-labelledby="drawerHeading">
+    <div class="drawer-header">
+      <div>
+        <span class="tag-solid tag-green">COLOMBO · KANDY · GALLE</span>
+        <h3 id="drawerHeading">Book Laser Site Scan</h3>
+      </div>
+      <button class="drawer-close" id="closeQuoteBtn" type="button" aria-label="Close drawer">✕</button>
+    </div>
+
+    <form class="drawer-form" id="quoteForm">
+      <div class="selected-summary" id="drawerSummaryBox">
+        <span class="mono-xs">ATTACHED CONFIGURATION</span>
+        <strong id="drawerConfigSummary">1,200 sq.ft · Monolith Terrazzo · 45° Chevron</strong>
+        <span class="text-green" id="drawerConfigPrice">Est. LKR 3,004,800</span>
+      </div>
+
+      <label class="form-group">
+        <span>Your Name / Architectural Firm</span>
+        <input type="text" required placeholder="e.g., Kavinda Perera — Studio Colombo" />
+      </label>
+
+      <label class="form-group">
+        <span>Sri Lankan Mobile (WhatsApp Ready)</span>
+        <input type="tel" required placeholder="+94 77 000 0000" />
+      </label>
+
+      <label class="form-group">
+        <span>Project Location</span>
+        <select>
+          <option>Colombo 07 / Cinnamon Gardens</option>
+          <option>Colombo 03 / Kollupitiya</option>
+          <option>Nawala / Rajagiriya</option>
+          <option>Kandy / Peradeniya</option>
+          <option>Galle Fort / Unawatuna</option>
+          <option>Negombo / Wattala</option>
+        </select>
+      </label>
+
+      <button type="submit" class="btn-chamfer btn-blue btn-full btn-lg">
+        <span>Confirm Site Scan &amp; Sample Kit</span>
+      </button>
+
+      <div class="form-success" id="formSuccess" hidden>
+        <strong>Site Scan Reserved!</strong>
+        <p>Our Colombo 07 architectural engineer will WhatsApp your laser-measurement slot within 2 hours.</p>
+      </div>
+    </form>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
