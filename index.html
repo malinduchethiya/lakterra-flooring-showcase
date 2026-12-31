@@ -32,10 +32,10 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#blueprint" class="nav-link">01 Villa Blueprint</a>
-        <a href="#xray-lab" class="nav-link">02 Surface X-Ray</a>
-        <a href="#geometry-engine" class="nav-link">03 Pattern &amp; Spec Planner</a>
-        <a href="#showrooms" class="nav-link">04 Showrooms</a>
+        <a href="#blueprint" class="nav-link">Blueprint</a>
+        <a href="#xray-lab" class="nav-link">Surface Lab</a>
+        <a href="#geometry-engine" class="nav-link">Patterns</a>
+        <a href="#showrooms" class="nav-link">Showrooms</a>
       </nav>
 
       <div class="header-actions">
@@ -54,9 +54,9 @@
   </header>
 
   <main id="top">
-    <!-- HERO SECTION: Full-Screen Gentle Brutalism Architectural Showcase -->
+    <!-- HERO SECTION: Full-Screen Editorial Gentle Brutalism Showcase -->
     <section class="hero-section hero-fullscreen">
-      <!-- Full-Screen Unobstructed Villa Flooring Photograph -->
+      <!-- Full-Screen Vivid Colombo Villa Photograph -->
       <div class="hero-bg-media">
         <img
           src="assets/hero-villa.jpg"
@@ -65,73 +65,113 @@
         />
       </div>
 
-      <div class="container hero-fs-layout">
-        <!-- Left Sculptural Plaster-White Monolith Card -->
-        <div class="hero-copy hero-monolith-card reveal-up">
-          <div class="coord-strip">
-            <span class="tag-solid tag-green">COLOMBO 07 · FLAGSHIP</span>
-            <span class="mono-coord">6.9147° N, 79.8659° E</span>
+      <!-- Top Floating Location & Architectural Index Line -->
+      <div class="container hero-top-bar">
+        <div class="hero-loc-pill">
+          <span class="eco-dot"></span>
+          <span>WARD PLACE, COLOMBO 07 · SRI LANKA</span>
+        </div>
+        <span class="hero-coord-light">6.9147° N, 79.8659° E · ARCHITECTURAL FLOORING SYSTEMS</span>
+      </div>
+
+      <!-- Main Lower Editorial Composition (Leaves Upper & Center Villa Wide Open) -->
+      <div class="container hero-fs-main">
+        <!-- Left: Pure Editorial Serif Typography Directly Over Scrim -->
+        <div class="hero-editorial">
+          <div class="hero-eyebrow-row">
+            <span class="tag-solid tag-green">TROPICAL MONOLITH SERIES</span>
+            <span class="hero-sub-tag">ZERO-VOC · MONSOON ENGINEERED</span>
           </div>
 
           <h1 class="hero-title">
-            Architectural <br />
-            <em class="text-blue">floor planes</em> for <br />
-            tropical <span class="text-green">estates.</span>
+            Architectural <em>floor planes</em><br />
+            for tropical estates.
           </h1>
 
           <p class="hero-lead">
-            Precision-milled Ceylon Kumbuk, seamless white micro-terrazzo, and monsoon-sealed porcelain slabs engineered for modern Sri Lankan villas and sky residences.
+            Precision-milled Ceylon Kumbuk, seamless white micro-terrazzo, and coastal architectural slabs crafted for contemporary Sri Lankan villas and sky residences.
           </p>
 
           <div class="hero-cta-row">
             <a href="#blueprint" class="btn-chamfer btn-blue btn-lg">
-              <span>Launch Villa Blueprint</span>
+              <span>Explore Villa Blueprint</span>
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" />
               </svg>
             </a>
-            <a href="#xray-lab" class="btn-chamfer btn-outline-dark btn-lg">
+            <a href="#xray-lab" class="btn-chamfer btn-hero-ghost btn-lg">
               <span>Compare Surfaces</span>
             </a>
           </div>
-
-          <!-- Solid-Color Architectural Telemetry Strip -->
-          <div class="hero-metrics">
-            <div class="metric-slab">
-              <span class="metric-num">14,200+</span>
-              <span class="metric-label">SQ.FT IN COLOMBO 07</span>
-            </div>
-            <div class="metric-slab metric-slab-blue">
-              <span class="metric-num">98.4%</span>
-              <span class="metric-label">MONSOON HUMIDITY SEAL</span>
-            </div>
-            <div class="metric-slab metric-slab-green">
-              <span class="metric-num">25 YR</span>
-              <span class="metric-label">STRUCTURAL WARRANTY</span>
-            </div>
-          </div>
         </div>
 
-        <!-- Bottom-Right Floating Architectural Spec Plaque (leaves villa photo wide open) -->
-        <div class="hero-floating-right reveal-clip">
-          <div class="ui-pin" data-feature="Full-screen Gentle Brutalism hero showcasing unobstructed Colombo villa flooring photography">
-            <span>FULL-SCREEN HERO</span>
+        <!-- Right: Interactive Detailed Material Swatch & Spec Console -->
+        <div class="hero-spec-dock">
+          <div class="ui-pin" data-feature="Interactive full-screen hero with live material swatch inspector and GSAP parallax">
+            <span>INTERACTIVE HERO DOCK</span>
           </div>
 
-          <div class="portal-hud-top-inline">
-            <span class="hud-badge hud-blue">PROJECT · WARD PLACE VILLA</span>
-            <span class="hud-badge hud-white">3,480 SQ.FT</span>
+          <div class="dock-header">
+            <span class="mono-xs">FEATURED RESIDENCE SPEC</span>
+            <span class="dock-badge-blue">3,480 SQ.FT</span>
           </div>
 
-          <div class="portal-hud-bottom-inline">
-            <div class="hud-material-info">
-              <span class="mono-xs">INSTALLED SYSTEM</span>
-              <strong id="heroActiveSpec">Ceylon Kumbuk + Monolith Terrazzo</strong>
+          <div class="dock-title-row">
+            <strong id="heroActiveSpec">Monolith White Terrazzo</strong>
+            <span class="dock-green-tag" id="heroActiveGrade">ECO-SEAL A+</span>
+          </div>
+
+          <div class="dock-specs-grid">
+            <div>
+              <span class="mono-xs">THICKNESS</span>
+              <strong id="heroSpecThickness">14 mm Cast</strong>
             </div>
-            <div class="hud-price-block">
-              <span class="mono-xs">FINISH SPEC</span>
-              <strong>18 mm<small> Matte Seal</small></strong>
+            <div>
+              <span class="mono-xs">ACOUSTIC / SLIP</span>
+              <strong id="heroSpecAcoustic">-21 dB · R10</strong>
             </div>
+            <div>
+              <span class="mono-xs">JOINT</span>
+              <strong id="heroSpecJoint">Seamless</strong>
+            </div>
+          </div>
+
+          <!-- Interactive Material Swatch Selector -->
+          <div class="dock-swatches" role="group" aria-label="Inspect featured flooring materials">
+            <button class="swatch-btn is-active" data-hero-mat="terrazzo" type="button">
+              <img src="assets/material-terrazzo.jpg" alt="White Terrazzo swatch" />
+              <span>Terrazzo</span>
+            </button>
+            <button class="swatch-btn" data-hero-mat="kumbuk" type="button">
+              <img src="assets/material-kumbuk.jpg" alt="Ceylon Kumbuk swatch" />
+              <span>Kumbuk</span>
+            </button>
+            <button class="swatch-btn" data-hero-mat="coastal" type="button">
+              <img src="assets/showroom-colombo.jpg" alt="Coastal Slab swatch" />
+              <span>Monolith</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Full-Width Architectural Credentials Ribbon -->
+      <div class="hero-bottom-ledger">
+        <div class="container hero-ledger-grid">
+          <div class="ledger-item">
+            <span class="ledger-val">14,200+</span>
+            <span class="ledger-key">SQ.FT LAID IN COLOMBO 07</span>
+          </div>
+          <div class="ledger-item">
+            <span class="ledger-val">98.4%</span>
+            <span class="ledger-key">MONSOON HUMIDITY SEAL</span>
+          </div>
+          <div class="ledger-item">
+            <span class="ledger-val">0.4 mm</span>
+            <span class="ledger-key">LASER JOINT TOLERANCE</span>
+          </div>
+          <div class="ledger-item">
+            <span class="ledger-val">25 YR</span>
+            <span class="ledger-key">STRUCTURAL WARRANTY</span>
           </div>
         </div>
       </div>

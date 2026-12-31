@@ -246,21 +246,23 @@ button, input, select {
   display: flex;
   align-items: center;
   gap: 28px;
-  padding: 8px 22px;
+  padding: 9px 26px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.48);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  flex-shrink: 0;
 }
 
 .nav-link {
   font-family: var(--font-body);
-  font-size: 0.83rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
-  padding: 4px 0;
+  white-space: nowrap;
+  padding: 3px 2px;
   transition: color 0.2s ease;
 }
 
@@ -297,15 +299,16 @@ button, input, select {
 }
 
 /* ==========================================================================
-   HERO — Full-Screen Unobstructed Villa Flooring Photograph + Gentle Monoliths
+   HERO — Full-Screen Editorial Gentle Brutalism Showcase
    ========================================================================== */
 .hero-section.hero-fullscreen {
   position: relative;
   min-height: 100vh;
   display: flex;
-  align-items: flex-end;
-  padding: 120px 0 48px;
-  background: var(--travertine);
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 102px;
+  background: #1C1E21;
   overflow: hidden;
 }
 
@@ -321,206 +324,295 @@ button, input, select {
   width: 100%;
   height: 112%;
   object-fit: cover;
-  object-position: center 60%;
-  filter: contrast(1.03) saturate(1.04);
+  object-position: center 58%;
+  filter: contrast(1.04) saturate(1.05);
   will-change: transform;
 }
 
-/* Subtle top sky wash for transparent nav legibility + soft bottom edge */
+/* Subtle top sky wash for transparent navbar + soft bottom editorial gradient */
 .hero-bg-media::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 130px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 100%);
+  height: 135px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 100%);
   z-index: 1;
   pointer-events: none;
 }
 
-/* Ultra-light edge vignette only at very bottom so photo stays bright & vivid */
 .hero-bg-media::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(24, 24, 22, 0.22) 0%,
-    rgba(24, 24, 22, 0.04) 38%,
-    rgba(24, 24, 22, 0.0) 70%
+    rgba(20, 22, 25, 0.78) 0%,
+    rgba(20, 22, 25, 0.36) 36%,
+    rgba(20, 22, 25, 0.04) 66%,
+    rgba(20, 22, 25, 0) 100%
   );
   pointer-events: none;
 }
 
-.hero-fs-layout {
+/* Top Coordinate Strip */
+.hero-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.hero-loc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.hero-coord-light {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(20, 22, 25, 0.35);
+  backdrop-filter: blur(6px);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+}
+
+/* Main Lower Editorial Row */
+.hero-fs-main {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 36px;
-  width: min(1280px, 92vw);
+  gap: 44px;
+  margin-top: auto;
+  padding: 48px 0 36px;
 }
 
-/* Left Sculptural Plaster-White Monolith Card */
-.hero-monolith-card {
-  max-width: 520px;
-  background: rgba(255, 255, 255, 0.91);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  border-radius: 36px 36px 36px 12px;
-  padding: 36px 38px 32px;
+.hero-editorial {
+  max-width: 630px;
 }
 
-.coord-strip {
+.hero-eyebrow-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.hero-sub-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.85rem, 4.4vw, 4.25rem);
+  font-size: clamp(3.3rem, 5.8vw, 5.4rem);
   font-weight: 400;
-  line-height: 0.96;
+  line-height: 0.95;
   letter-spacing: -0.02em;
-  color: var(--ink);
-  margin-bottom: 18px;
+  color: var(--white);
+  margin-bottom: 20px;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.18);
 }
 
 .hero-title em {
   font-style: italic;
+  color: #D7E5FF;
 }
 
 .hero-lead {
-  font-size: 0.95rem;
-  color: var(--muted);
-  max-width: 440px;
-  margin-bottom: 26px;
-  line-height: 1.68;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 500px;
+  margin-bottom: 28px;
+  line-height: 1.7;
 }
 
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 26px;
 }
 
-/* Soft Carved Stone Metric Plinths inside Left Monolith */
-.hero-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.metric-slab {
-  background: var(--plaster);
-  border: 1px solid var(--seam);
-  border-radius: 16px;
-  padding: 13px 12px;
-}
-
-.metric-slab-blue {
-  background: var(--blue);
-  border-color: var(--blue);
+.btn-hero-ghost {
+  background: rgba(255, 255, 255, 0.14);
   color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(8px);
 }
 
-.metric-slab-green {
-  background: var(--green);
-  border-color: var(--green);
-  color: var(--white);
+.btn-hero-ghost:hover {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
 }
 
-.metric-num {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 1.55rem;
-  font-weight: 400;
-  line-height: 1;
-}
-
-.metric-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.55rem;
-  letter-spacing: 0.06em;
-  margin-top: 6px;
-  opacity: 0.9;
-}
-
-/* Bottom-Right Floating Spec Plaque (Keeps Center & Right Villa Photo Wide Open) */
-.hero-floating-right {
+/* Right: Interactive Detailed Material Swatch & Spec Console */
+.hero-spec-dock {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-  max-width: 430px;
-}
-
-.portal-hud-top-inline {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.hud-badge {
-  padding: 7px 15px;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 500;
-  letter-spacing: 0.09em;
-  border-radius: var(--radius-pill);
-}
-
-.hud-blue { background: var(--blue); color: var(--white); }
-.hud-white { background: rgba(255, 255, 255, 0.94); color: var(--ink); }
-
-.portal-hud-bottom-inline {
+  width: min(410px, 100%);
   background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  padding: 18px 24px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 28px;
+  padding: 22px 24px;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.dock-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  border-radius: 22px;
-  border-left: 5px solid var(--green);
-  width: 100%;
+  margin-bottom: 8px;
 }
 
-.hud-material-info strong {
-  display: block;
+.dock-badge-blue {
+  background: var(--blue);
+  color: var(--white);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+}
+
+.dock-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.dock-title-row strong {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.55rem;
   font-weight: 400;
-  color: var(--ink);
-  line-height: 1.15;
-}
-
-.hud-price-block {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.hud-price-block strong {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 400;
-  color: var(--blue);
   line-height: 1.1;
 }
 
-.hud-price-block small {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  color: var(--muted);
+.dock-green-tag {
+  background: var(--green-wash);
+  color: var(--green-deep);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dock-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--seam);
+  border-bottom: 1px solid var(--seam);
+  margin-bottom: 14px;
+}
+
+.dock-specs-grid strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.dock-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.swatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  border: 1px solid var(--seam);
+  background: var(--plaster);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.swatch-btn img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.swatch-btn span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.swatch-btn.is-active {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.swatch-btn.is-active span {
+  color: var(--white);
+}
+
+/* Bottom Full-Width Architectural Credentials Ribbon */
+.hero-bottom-ledger {
+  position: relative;
+  z-index: 2;
+  background: rgba(20, 22, 25, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 16px 0;
+}
+
+.hero-ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.ledger-item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.ledger-val {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  color: var(--white);
+  line-height: 1;
+}
+
+.ledger-key {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 /* Quiet Travertine Specification Strip */
@@ -1815,17 +1907,17 @@ body.inspect-mode .ui-pin {
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1024px) {
-  .main-nav, .eco-pill { display: none; }
-  .hero-fs-layout {
+  .main-nav, .eco-pill, .hero-coord-light { display: none; }
+  .hero-fs-main {
     flex-direction: column;
     align-items: flex-start;
   }
-  .hero-floating-right {
-    align-items: flex-start;
-    max-width: 100%;
+  .hero-spec-dock {
     width: 100%;
   }
-  .portal-hud-top-inline { justify-content: flex-start; }
+  .hero-ledger-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .section-header-row,
   .blueprint-workspace,
   .xray-layout,

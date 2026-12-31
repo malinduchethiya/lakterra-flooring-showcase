@@ -15,6 +15,54 @@ document.addEventListener("DOMContentLoaded", () => {
   syncHeaderState();
 
   /* ------------------------------------------------------------------------
+     0.5 HERO INTERACTIVE MATERIAL SWATCH INSPECTOR
+     ------------------------------------------------------------------------ */
+  const heroMaterials = {
+    terrazzo: {
+      name: "Monolith White Terrazzo",
+      grade: "ECO-SEAL A+",
+      thickness: "14 mm Cast",
+      acoustic: "-21 dB · R10",
+      joint: "Seamless"
+    },
+    kumbuk: {
+      name: "Ceylon Kumbuk Chevron",
+      grade: "FSC LANKA",
+      thickness: "18 mm Solid",
+      acoustic: "-26 dB · Warm",
+      joint: "0.4 mm Laser"
+    },
+    coastal: {
+      name: "Coastal Architectural Slab",
+      grade: "WET R11",
+      thickness: "20 mm Slab",
+      acoustic: "Salt-Shield",
+      joint: "1.2 mm Micro"
+    }
+  };
+
+  const swatchBtns = document.querySelectorAll(".swatch-btn");
+  swatchBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const m = heroMaterials[btn.dataset.heroMat];
+      if (!m) return;
+      swatchBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      document.getElementById("heroActiveSpec").textContent = m.name;
+      document.getElementById("heroActiveGrade").textContent = m.grade;
+      document.getElementById("heroSpecThickness").textContent = m.thickness;
+      document.getElementById("heroSpecAcoustic").textContent = m.acoustic;
+      document.getElementById("heroSpecJoint").textContent = m.joint;
+      if (window.gsap) {
+        gsap.fromTo(
+          ".dock-specs-grid",
+          { y: 6, opacity: 0.5 },
+          { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }
+        );
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
      1. INTERACTIVE COLOMBO 07 VILLA BLUEPRINT SELECTOR (NO PRICES)
      ------------------------------------------------------------------------ */
   const roomData = {
@@ -427,9 +475,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
     heroTl
       .from(".hero-bg-img", { scale: 1.07, duration: 1.4, ease: "power2.out" }, 0)
-      .from(".hero-monolith-card", { y: 36, opacity: 0, duration: 0.9 }, 0.15)
-      .from(".hero-monolith-card .metric-slab", { y: 18, opacity: 0, duration: 0.6, stagger: 0.08 }, 0.45)
-      .from(".hero-floating-right", { y: 28, opacity: 0, duration: 0.85 }, 0.35);
+      .from(".hero-top-bar", { y: -14, opacity: 0, duration: 0.7 }, 0.1)
+      .from(".hero-editorial > *", { y: 28, opacity: 0, duration: 0.85, stagger: 0.1 }, 0.15)
+      .from(".hero-spec-dock", { y: 32, opacity: 0, duration: 0.9 }, 0.3)
+      .from(".ledger-item", { y: 14, opacity: 0, duration: 0.6, stagger: 0.08 }, 0.45);
 
     // Subtle Parallax on Full-Screen Hero Image while scrolling
     gsap.to(".hero-bg-img", {
