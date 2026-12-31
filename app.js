@@ -1,12 +1,21 @@
 /* ==========================================================================
-   LAKTERRA — Interactive Architectural Flooring UI Flows
+   LAKTERRA — Interactive Architectural Flooring UI Flows + GSAP Motion
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const formatLKR = (amount) => `LKR ${Math.round(amount).toLocaleString("en-US")}`;
+  /* ------------------------------------------------------------------------
+     0. TRANSPARENT HEADER SCROLL STATE
+     ------------------------------------------------------------------------ */
+  const siteHeader = document.getElementById("siteHeader");
+  const syncHeaderState = () => {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 36);
+  };
+  window.addEventListener("scroll", syncHeaderState, { passive: true });
+  syncHeaderState();
 
   /* ------------------------------------------------------------------------
-     1. INTERACTIVE COLOMBO 07 VILLA BLUEPRINT SELECTOR
+     1. INTERACTIVE COLOMBO 07 VILLA BLUEPRINT SELECTOR (NO PRICES)
      ------------------------------------------------------------------------ */
   const roomData = {
     living: {
@@ -15,8 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
       eco: "ECO-SEAL A+",
       desc: "Seamless cast-in-place white mineral terrazzo with pale cobalt quartz aggregate. Reflects tropical heat to keep Colombo living pavilions up to 4°C cooler naturally.",
       area: 920,
-      rate: 1950,
+      thickness: "14 mm Cast Monolith",
       acoustic: "-21 dB · R10 Matte",
+      timeline: "4–5 Days · Turnkey",
       img: "assets/material-terrazzo.jpg"
     },
     master: {
@@ -25,8 +35,9 @@ document.addEventListener("DOMContentLoaded", () => {
       eco: "FSC LANKA",
       desc: "Kiln-stabilized Sri Lankan Kumbuk hardwood milled to 0.4mm precision joints over an acoustic cork underlayment. Warm underfoot with monsoon humidity stabilization.",
       area: 540,
-      rate: 2450,
+      thickness: "18 mm Solid Timber",
       acoustic: "-26 dB · Warm Matte",
+      timeline: "3 Days · Turnkey",
       img: "assets/material-kumbuk.jpg"
     },
     courtyard: {
@@ -35,8 +46,9 @@ document.addEventListener("DOMContentLoaded", () => {
       eco: "ANTI-SLIP R11",
       desc: "High-density outdoor architectural stone engineered for barefoot pool decks in Colombo and Galle. Zero algae porosity with rapid monsoon drainage channels.",
       area: 680,
-      rate: 1650,
+      thickness: "20 mm Outdoor Slab",
       acoustic: "Wet R11 · UV Shield",
+      timeline: "3–4 Days · Turnkey",
       img: "assets/hero-villa.jpg"
     },
     gallery: {
@@ -45,8 +57,9 @@ document.addEventListener("DOMContentLoaded", () => {
       eco: "ZERO-VOC",
       desc: "Architectural transition plane uniting white micro-terrazzo slabs with precision brass and Ceylon Kumbuk linear inlays for luxury penthouse foyers.",
       area: 410,
-      rate: 2200,
+      thickness: "16 mm Hybrid Plane",
       acoustic: "-22 dB · Satin Seal",
+      timeline: "2–3 Days · Turnkey",
       img: "assets/showroom-colombo.jpg"
     }
   };
@@ -56,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const roomTabs = document.querySelectorAll(".room-tab");
   const roomPreviewImg = document.getElementById("roomPreviewImg");
   const detailImgWrap = document.querySelector(".detail-image-cut");
+  const roomDetailBody = document.querySelector(".detail-body");
 
   function selectRoom(roomKey) {
     const data = roomData[roomKey];
@@ -74,10 +88,18 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("roomEcoRating").textContent = data.eco;
       document.getElementById("roomDescription").textContent = data.desc;
       document.getElementById("roomArea").textContent = `${data.area.toLocaleString()} sq.ft`;
-      document.getElementById("roomRate").textContent = `${formatLKR(data.rate)} / sq.ft`;
+      document.getElementById("roomThickness").textContent = data.thickness;
       document.getElementById("roomAcoustic").textContent = data.acoustic;
-      document.getElementById("roomTotal").textContent = formatLKR(data.area * data.rate);
+      document.getElementById("roomTimeline").textContent = data.timeline;
       detailImgWrap.classList.remove("is-swapping");
+
+      if (window.gsap && roomDetailBody) {
+        gsap.fromTo(
+          roomDetailBody,
+          { y: 12, opacity: 0.45 },
+          { y: 0, opacity: 1, duration: 0.42, ease: "power2.out" }
+        );
+      }
     }, 140);
   }
 
@@ -138,33 +160,33 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* ------------------------------------------------------------------------
-     3. LIVE LAYING-PATTERN GEOMETRY MORPHER & LKR COST ENGINE
+     3. LIVE LAYING-PATTERN GEOMETRY MORPHER & ARCHITECTURAL SPEC PLANNER
      ------------------------------------------------------------------------ */
   const patternConfigs = {
     chevron: {
       title: "45° Precision Chevron",
       waste: 0.12,
-      wasteLabel: "+12% Allowance"
+      wasteLabel: "+12% Precision Trim"
     },
     herringbone: {
       title: "Interlocking Herringbone",
       waste: 0.10,
-      wasteLabel: "+10% Allowance"
+      wasteLabel: "+10% Precision Trim"
     },
     modular: {
       title: "Monolith Modular Slab",
       waste: 0.06,
-      wasteLabel: "+6% Allowance"
+      wasteLabel: "+6% Precision Trim"
     },
     linear: {
       title: "Architectural Linear Plank",
       waste: 0.08,
-      wasteLabel: "+8% Allowance"
+      wasteLabel: "+8% Precision Trim"
     }
   };
 
   let activePattern = "chevron";
-  let activeRate = 1950;
+  let activeMaterialSpec = "14 mm Cast · Matte Seal";
   let activeTierName = "Monolith Terrazzo";
   let currentArea = 1200;
 
@@ -175,13 +197,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderPatternSVG(patternKey) {
     let shapes = "";
-    const blue = "#23499E";
-    const green = "#2B7A54";
-    const light = "#EAE8E1";
-    const stroke = "#4B4F56";
+    const blue = "#1F4388";
+    const green = "#2B6E4E";
+    const light = "#EAE6DC";
+    const stroke = "#4B4943";
 
     if (patternKey === "chevron") {
-      let idx = 0;
       for (let col = 0; col < 6; col++) {
         const x = col * 100;
         const dir = col % 2 === 0 ? 1 : -1;
@@ -192,11 +213,10 @@ document.addEventListener("DOMContentLoaded", () => {
           const pts = dir === 1
             ? `${x},${y} ${x + 100},${y + 38} ${x + 100},${y + 82} ${x},${y + 44}`
             : `${x},${y + 38} ${x + 100},${y} ${x + 100},${y + 44} ${x},${y + 82}`;
-          shapes += `<polygon class="tile-anim" style="animation-delay:${(idx++ % 12) * 20}ms" points="${pts}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="1.3" />`;
+          shapes += `<polygon class="gsap-tile" points="${pts}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="1.2" />`;
         }
       }
     } else if (patternKey === "herringbone") {
-      let idx = 0;
       for (let r = 0; r < 6; r++) {
         for (let c = 0; c < 8; c++) {
           const x = c * 76 + (r % 2) * 38;
@@ -204,7 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const isAccent = (r + c) % 4 === 0;
           const fill = isAccent ? (c % 2 === 0 ? blue : green) : light;
           const opacity = isAccent ? "0.2" : "1";
-          shapes += `<rect class="tile-anim" style="animation-delay:${(idx++ % 12) * 18}ms" x="${x}" y="${y}" width="72" height="28" transform="rotate(${c % 2 === 0 ? 45 : -45} ${x + 36} ${y + 14})" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="1.3" />`;
+          shapes += `<rect class="gsap-tile" x="${x}" y="${y}" width="72" height="28" transform="rotate(${c % 2 === 0 ? 45 : -45} ${x + 36} ${y + 14})" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="1.2" />`;
         }
       }
     } else if (patternKey === "modular") {
@@ -218,11 +238,10 @@ document.addEventListener("DOMContentLoaded", () => {
         [322, 104, 160, 170, blue, 0.12],
         [490, 184, 94, 90, light, 1]
       ];
-      blocks.forEach(([x, y, w, h, fill, op], i) => {
-        shapes += `<rect class="tile-anim" style="animation-delay:${i * 35}ms" x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="1.6" />`;
+      blocks.forEach(([x, y, w, h, fill, op]) => {
+        shapes += `<rect class="gsap-tile" x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="1.5" />`;
       });
     } else {
-      let idx = 0;
       for (let r = 0; r < 7; r++) {
         const offset = (r % 3) * 65 - 65;
         for (let c = 0; c < 4; c++) {
@@ -231,34 +250,38 @@ document.addEventListener("DOMContentLoaded", () => {
           const isAccent = (r + c) % 4 === 0;
           const fill = isAccent ? (r % 2 === 0 ? blue : green) : light;
           const op = isAccent ? "0.18" : "1";
-          shapes += `<rect class="tile-anim" style="animation-delay:${(idx++ % 10) * 20}ms" x="${x}" y="${y}" width="174" height="36" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="1.3" />`;
+          shapes += `<rect class="gsap-tile" x="${x}" y="${y}" width="174" height="36" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="1.2" />`;
         }
       }
     }
 
     patternViewport.innerHTML = `<svg viewBox="0 0 600 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${shapes}</svg>`;
+
+    if (window.gsap) {
+      gsap.fromTo(
+        patternViewport.querySelectorAll(".gsap-tile"),
+        { opacity: 0, scale: 0.94, transformOrigin: "center center" },
+        { opacity: 1, scale: 1, duration: 0.4, stagger: 0.014, ease: "power2.out" }
+      );
+    }
   }
 
-  function updateEstimate() {
+  function updatePlanner() {
     const pConf = patternConfigs[activePattern];
-    const effectiveSqft = currentArea * (1 + pConf.waste);
-    const materialCost = effectiveSqft * activeRate;
-    const installCost = currentArea * 320; // LKR 320/sq.ft laser prep + leaf-seal
-    const grandTotal = materialCost + installCost;
+    const totalCoverage = Math.round(currentArea * (1 + pConf.waste));
     const days = Math.max(2, Math.ceil(currentArea / 220));
 
     document.getElementById("patternTitle").textContent = pConf.title;
     document.getElementById("patternWaste").textContent = pConf.wasteLabel;
     document.getElementById("areaValue").textContent = currentArea.toLocaleString("en-US");
-    document.getElementById("calcMaterialCost").textContent = formatLKR(materialCost);
-    document.getElementById("calcInstallCost").textContent = formatLKR(installCost);
-    document.getElementById("calcGrandTotal").textContent = formatLKR(grandTotal);
+    document.getElementById("calcCoverage").textContent = `${totalCoverage.toLocaleString("en-US")} sq.ft`;
+    document.getElementById("calcMaterialProfile").textContent = activeMaterialSpec;
     document.getElementById("calcDays").textContent = `${days} Days`;
 
-    // Keep quote drawer summary synchronized
     document.getElementById("drawerConfigSummary").textContent =
       `${currentArea.toLocaleString("en-US")} sq.ft · ${activeTierName} · ${pConf.title}`;
-    document.getElementById("drawerConfigPrice").textContent = `Est. ${formatLKR(grandTotal)}`;
+    document.getElementById("drawerConfigMeta").textContent =
+      `Est. ${days} Days · Bespoke Proposal on Site Scan`;
   }
 
   patternBtns.forEach((btn) => {
@@ -266,27 +289,26 @@ document.addEventListener("DOMContentLoaded", () => {
       activePattern = btn.dataset.pattern;
       patternBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
       renderPatternSVG(activePattern);
-      updateEstimate();
+      updatePlanner();
     });
   });
 
   areaSlider.addEventListener("input", (e) => {
     currentArea = Number(e.target.value);
-    updateEstimate();
+    updatePlanner();
   });
 
   tierBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      activeRate = Number(btn.dataset.rate);
+      activeMaterialSpec = btn.dataset.spec;
       activeTierName = btn.dataset.name;
       tierBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-      updateEstimate();
+      updatePlanner();
     });
   });
 
-  // Initial render
   renderPatternSVG(activePattern);
-  updateEstimate();
+  updatePlanner();
 
   /* ------------------------------------------------------------------------
      4. SRI LANKAN SHOWROOM LOCATION SWITCHER
@@ -310,6 +332,8 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const locCards = document.querySelectorAll(".location-card");
+  const showroomOverlay = document.querySelector(".showroom-overlay-card");
+
   locCards.forEach((card) => {
     const activateCity = () => {
       const city = card.dataset.city;
@@ -319,6 +343,14 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("srCoords").textContent = info.coords;
       document.getElementById("srTitle").textContent = info.title;
       document.getElementById("srFeature").textContent = info.feature;
+
+      if (window.gsap && showroomOverlay) {
+        gsap.fromTo(
+          showroomOverlay,
+          { y: 14, opacity: 0.55 },
+          { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }
+        );
+      }
     };
     card.addEventListener("click", activateCity);
     card.addEventListener("keydown", (e) => {
@@ -343,12 +375,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const quoteBackdrop = document.getElementById("quoteBackdrop");
   const formSuccess = document.getElementById("formSuccess");
 
-  function openQuoteDrawer(customSummary, customPrice) {
+  function openQuoteDrawer(customSummary, customMeta) {
     if (customSummary) {
       document.getElementById("drawerConfigSummary").textContent = customSummary;
     }
-    if (customPrice) {
-      document.getElementById("drawerConfigPrice").textContent = customPrice;
+    if (customMeta) {
+      document.getElementById("drawerConfigMeta").textContent = customMeta;
     }
     formSuccess.hidden = true;
     quoteBackdrop.hidden = false;
@@ -373,7 +405,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const r = roomData[activeRoomKey];
     openQuoteDrawer(
       `${r.badge} · ${r.title} (${r.area} sq.ft)`,
-      `Est. ${formatLKR(r.area * r.rate)}`
+      `${r.thickness} · ${r.timeline}`
     );
   });
 
@@ -381,4 +413,86 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     formSuccess.hidden = false;
   });
+
+  /* ------------------------------------------------------------------------
+     6. GSAP + SCROLLTRIGGER GENTLE BRUTALISM ANIMATIONS
+     ------------------------------------------------------------------------ */
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Expose verification flag for automated checks
+    window.__LAKTERRA_GSAP_READY__ = true;
+
+    // Hero Calm Entrance Timeline
+    const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    heroTl
+      .from(".hero-bg-img", { scale: 1.07, duration: 1.4, ease: "power2.out" }, 0)
+      .from(".hero-monolith-card", { y: 36, opacity: 0, duration: 0.9 }, 0.15)
+      .from(".hero-monolith-card .metric-slab", { y: 18, opacity: 0, duration: 0.6, stagger: 0.08 }, 0.45)
+      .from(".hero-floating-right", { y: 28, opacity: 0, duration: 0.85 }, 0.35);
+
+    // Subtle Parallax on Full-Screen Hero Image while scrolling
+    gsap.to(".hero-bg-img", {
+      yPercent: 10,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hero-section",
+        start: "top top",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+
+    // Section Header Reveals
+    gsap.utils.toArray(".section-header-row").forEach((row) => {
+      gsap.from(row, {
+        y: 34,
+        opacity: 0,
+        duration: 0.85,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: row,
+          start: "top 86%",
+          once: true
+        }
+      });
+    });
+
+    // Architectural Monolith Cards Stagger Reveals
+    const cardGroups = [
+      { trigger: ".blueprint-workspace", targets: ".blueprint-canvas-card, .blueprint-detail-card" },
+      { trigger: ".xray-layout", targets: ".xray-stage, .compare-card" },
+      { trigger: ".engine-grid", targets: ".pattern-console, .calculator-console" },
+      { trigger: ".showroom-grid", targets: ".location-card, .showroom-cut-frame" }
+    ];
+
+    cardGroups.forEach(({ trigger, targets }) => {
+      gsap.from(targets, {
+        y: 40,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger,
+          start: "top 84%",
+          once: true
+        }
+      });
+    });
+
+    // Animate Surface X-Ray Performance Bars on Scroll
+    gsap.from(".spec-bars .bar-fill", {
+      scaleX: 0,
+      transformOrigin: "left center",
+      duration: 1.0,
+      stagger: 0.12,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: ".xray-specs-col",
+        start: "top 85%",
+        once: true
+      }
+    });
+  }
 });
